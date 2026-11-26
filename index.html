@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siap Turun Gunung: Latihan Lutut</title>
+<style>
+:root{--bg:#f5f6f7;--sf:#fff;--tx:#101828;--mu:#667085;--ac:#0e8f6e;--ac2:#f97316;--bd:#e4e7ec;--ok:#e3f5ec;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1210;--sf:#151d1a;--tx:#ecf3ef;--mu:#8fa39a;--ac:#34d399;--ac2:#fb923c;--bd:#24312c;--ok:#16332a;--on:#052018}}
+:root[data-theme="dark"]{--bg:#0c1210;--sf:#151d1a;--tx:#ecf3ef;--mu:#8fa39a;--ac:#34d399;--ac2:#fb923c;--bd:#24312c;--ok:#16332a;--on:#052018}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:560px;margin:0 auto;padding:14px 14px 76px}
+[hidden]{display:none!important}
+h1{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0 0 2px}
+.sub{color:var(--mu);margin:0 0 12px;font-size:13px}
+.stat{display:flex;justify-content:space-between;font-size:12px;color:var(--mu)}
+.stat b{color:var(--tx)}
+.bar{height:4px;background:var(--bd);border-radius:2px;margin:6px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+.tabs{display:flex;gap:4px;padding:3px;background:var(--bd);border-radius:10px;margin:0 0 8px}
+.tabs button{flex:1;padding:7px 4px;border:0;background:none;color:var(--mu);border-radius:8px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--sf);color:var(--tx);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.lvl{font-size:12px;color:var(--mu);margin:0 0 8px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:10px}
+.days button{padding:6px 0;border:0;background:var(--sf);color:var(--tx);border-radius:10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.25}
+.days button small{font-size:10px;color:var(--mu);font-weight:400}
+.days button.done{background:var(--ok);color:var(--ac)}
+.days button[aria-pressed=true]{outline:2px solid var(--ac);outline-offset:-1px}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+.card{background:var(--sf);border-radius:14px;padding:14px}
+.card h2{margin:0 0 2px;font-size:16px;font-weight:700}
+.card .tag{color:var(--ac);font-size:12px;font-weight:600;margin:0 0 2px}
+.view .card{margin-bottom:8px}
+.ex{display:flex;flex-wrap:wrap;gap:4px 10px;padding:9px 0;border-top:1px solid var(--bd);align-items:flex-start}
+.ex input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ac);flex:none}
+.ex label{flex:1;cursor:pointer;min-width:0}
+.ex b{display:block;font-size:14px}
+.ex span{display:block;color:var(--mu);font-size:12px}
+.ex .dose{color:var(--ac);font-weight:700;font-size:14px}
+.ex input:checked+label b{text-decoration:line-through;color:var(--mu)}
+.ex .mk{flex:0 0 calc(100% - 30px);margin:0 0 0 30px;padding:0;border:0;background:none}
+.ex .mk summary{font-weight:400;font-size:12px;color:var(--mu)}
+.note{font-size:12px;color:var(--mu);margin:8px 0 0}
+.warn{margin-top:12px;font-size:11px;color:var(--mu)}
+.row{display:flex;gap:6px;margin-top:10px}
+.row button{flex:1;padding:10px;border-radius:10px;border:0;background:var(--bd);color:var(--tx);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.row .main{background:var(--ac);color:var(--on)}
+.go{width:100%;padding:12px;border:0;border-radius:12px;background:var(--ac);color:var(--on);font:inherit;font-size:15px;font-weight:700;cursor:pointer;margin:8px 0 2px}
+a.go{display:block;text-align:center;text-decoration:none}
+.nums{display:flex;justify-content:space-around;text-align:center;margin-bottom:6px}
+.nums b{display:block;font-size:24px;font-weight:700;color:var(--ac);line-height:1.1}
+.nums span{font-size:11px;color:var(--mu)}
+details{background:var(--sf);border-radius:12px;padding:11px 14px;margin-bottom:8px}
+summary{font-weight:600;font-size:14px;cursor:pointer}
+details p{margin:6px 0 0;font-size:13px;color:var(--mu)}
+input[type=time],input[type=number],input[type=text],input[type=date]{font:inherit;font-size:14px;padding:9px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);width:100%;margin:6px 0 0}
+.bdg{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--bd);font-size:12px;margin:6px 6px 0 0;color:var(--mu)}
+.bdg.on{background:var(--ok);color:var(--ac);font-weight:600}
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--sf);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
+#nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:11px;padding:6px 0 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
+#nav button span{font-size:18px;line-height:1.2;filter:grayscale(1);opacity:.7}
+#nav button[aria-pressed=true]{color:var(--ac);font-weight:700}
+#nav button[aria-pressed=true] span{filter:none;opacity:1}
+.fig{display:block;flex:0 0 calc(100% - 30px);width:calc(100% - 30px);max-width:300px;margin-left:30px;height:auto;background:var(--sf);border-radius:12px}
+.fig path{fill:none;stroke:var(--ac);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.fig .bd{stroke-width:8}.fig .ar{stroke-width:4}.fig .l1,.fig .l2{stroke-width:6}
+.fig .l2{stroke:var(--mu);opacity:.85}.fig circle{fill:var(--ac2)}
+.gd{position:fixed;inset:0;z-index:50;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;flex-direction:column;align-items:center;gap:6px;overflow:auto;text-align:center}
+.gd h2{margin:0;font-size:20px}
+.gd .big{font-size:84px;font-weight:700;line-height:1;color:var(--ac);font-variant-numeric:tabular-nums}
+.gd .cue{color:var(--mu);font-size:14px;min-height:20px}
+.gd .fig{margin:0;flex:none;width:100%;max-width:280px}
+.gd .row{width:100%;max-width:400px;margin-top:auto}
+details h2,details h3{font-size:13px;margin:14px 0 0;font-weight:700}
+textarea{font:inherit;font-size:13px;padding:9px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);width:100%;margin-top:6px}
+.opt{display:block;width:100%;text-align:left;padding:13px 14px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit;font-size:15px;margin-top:8px;cursor:pointer}
+.opt[aria-pressed=true]{border-color:var(--ac);background:var(--ok);font-weight:600}
+.ex2{background:none;border-radius:0;padding:10px 0;margin:0;border-top:1px solid var(--bd)}
+.ex2 summary{display:flex;justify-content:space-between;align-items:center;font-weight:400;font-size:14px}
+.ex2 .dose{color:var(--ac);font-weight:700;font-size:13px}
+.ex2 .fig{margin:8px auto 0;width:100%;max-width:260px}
+.ex2 p{margin:6px 0 0;font-size:13px;color:var(--mu)}
+.gd .row{flex-wrap:wrap}.gd .row button{flex:1 1 40%;padding:16px 8px;font-size:16px}
+.alt{margin-top:8px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:none;color:var(--tx);font:inherit;font-size:13px;cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px}
+.cal b{color:var(--mu);font-weight:400;font-size:11px}
+.cal i{font-style:normal;padding:6px 0;border-radius:8px;background:var(--bg)}
+.cal i.on{background:var(--ac);color:var(--on);font-weight:700}
+.gd .opt{max-width:400px}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0e8f6e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Turun Gunung">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<main>
+<section id="v-home" class="view"><h1>Siap Turun Gunung</h1><p class="sub" id="hsub"></p><div class="card" id="hc"></div><div class="card" id="hb"></div><div class="card" id="hb"></div></section>
+<section id="v-train" class="view" hidden><h1>Latihan</h1>
+<div class="stat"><span><b id="cnt">0</b> dari <b id="dn">21</b> hari selesai</span><span id="pct">0%</span></div><div class="bar"><i id="barf"></i></div>
+<div class="tabs" id="tabs"></div>
+<p class="lvl" id="lvl"></p>
+<div class="days" id="days"></div>
+<div class="card" id="card"></div>
+<div class="warn">Nyeri ringan (di bawah 3 dari 10) masih wajar. Hentikan latihan bila nyeri makin tajam, lutut bengkak, terkunci, atau terasa goyah, lalu periksakan ke dokter atau fisioterapis.</div>
+</section>
+<section id="v-info" class="view" hidden><h1>Lainnya</h1>
+<div class="card" id="hw"></div>
+<details><summary>Alat pendakian</summary>
+<h3>Perencana turunan</h3><input type="number" id="pa" inputmode="numeric" placeholder="Ketinggian turun (meter)"><input type="number" id="pj" inputmode="decimal" placeholder="Jarak turun (km)"><p class="note" id="po">Isi ketinggian dan jarak turunan.</p>
+<h3>Minum dan makan di jalur</h3><input type="number" id="pl" inputmode="decimal" placeholder="Lama di jalur (jam)"><p class="note" id="pw">Isi lama di jalur untuk melihat kebutuhan minum dan makan.</p>
+<h3>Kalkulator beban tas</h3><input type="number" id="bw" inputmode="numeric" placeholder="Berat badan (kg)"><p class="note" id="bo">Masukkan berat badan untuk melihat batas aman tas.</p>
+<div id="ht"></div>
+<h3>Daftar bawaan</h3><div id="gl"></div>
+<h3>Tips turun gunung</h3><p>Ambil langkah pendek dengan lutut sedikit menekuk. Pakai trekking pole. Turun zig-zag di jalur curam. Letakkan beban berat dekat punggung dan kencangkan sabuk pinggang. Berhenti sebentar secara teratur dan jangan memaksa saat paha mulai gemetar. Ke dokter bila nyeri disertai bengkak, lutut terkunci atau goyah, atau tidak membaik setelah beberapa hari istirahat.</p>
+</details>
+<details><summary>Pengingat dan perawatan</summary><p>Jadwal berulang pada hari latihan programmu selama masa program, mulai Senin terdekat.</p><input type="time" id="rt" value="06:00" aria-label="Jam latihan"><a class="go" id="cal" target="_blank" rel="noopener">Tambah ke Google Kalender</a><p>Setelah program selesai: squat, step-down, glute bridge, clamshell, keseimbangan, dan peregangan, 2 kali seminggu.</p><button class="go" id="mt">Mulai sesi perawatan</button></details>
+<details><summary>Riwayat latihan</summary><div id="hh"></div></details>
+<details><summary>Tes kesiapan lutut</summary><div id="tk"></div></details>
+<details><summary>Tampilan dan suara</summary><h3>Tema</h3><button class="go" id="th">Tema</button><h3>Ukuran teks</h3><div class="tabs" style="margin-top:6px"><button id="f0">Normal</button><button id="f1">Besar</button><button id="f2">Sangat besar</button></div><h3>Suara panduan</h3><div class="tabs" style="margin-top:6px"><button id="v0">Lengkap</button><button id="v1">Hitungan</button><button id="v2">Bip saja</button></div><h3>Kecepatan bicara</h3><div class="tabs" style="margin-top:6px"><button id="r0">Lambat</button><button id="r1">Normal</button><button id="r2">Cepat</button></div></details>
+<details><summary>Cadangan progres</summary><p>Salin data untuk disimpan, atau tempel data lama untuk memulihkan progres di perangkat baru.</p><textarea id="bk" rows="3" placeholder="Tempel data cadangan di sini"></textarea><div class="row"><button id="bc">Salin data</button><button id="br">Pulihkan</button></div><p class="note" id="bm"></p></details>
+<details><summary>Arti jenis latihan</summary><p>Kekuatan kaki: squat, step-down, calf raise, wall sit. Pinggul dan keseimbangan: bridge, clamshell, leg raise, keseimbangan, side plank. Beban dan tanjakan: lunges, step-down, tangga. Tanjakan atau simulasi pendakian di akhir pekan. Susunan hari mengikuti program yang kamu buat.</p></details>
+<p class="warn">Program ini untuk pendaki sehat tanpa cedera struktural. Nyeri ringan (di bawah 3 dari 10) masih wajar. Berhenti bila nyeri makin tajam dan periksakan ke dokter atau fisioterapis.</p>
+<div class="row"><button id="reset">Reset progres</button></div></section>
+</main>
+<nav id="nav"><button data-v="home"><span>🏠</span>Beranda</button><button data-v="train"><span>💪</span>Latihan</button><button data-v="info"><span>⚙️</span>Lainnya</button></nav>
+<script>
+const E={
+squat:{n:"Squat",d:"Pinggul mundur, lutut sejajar jari kaki. Turun 3 detik.",w:["2×10","3×12","3×15 + tas 5 kg"]},
+step:{n:"Step-down",d:"Dari anak tangga, turunkan satu tumit pelan 3 detik. Per kaki.",w:["2×8","3×10","3×12 + tas 5 kg"]},
+calf:{n:"Calf raise",d:"Naik jinjit, tahan 1 detik, turun pelan.",w:["2×12","3×15","3×20 satu kaki"]},
+wall:{n:"Wall sit",d:"Punggung di dinding, lutut 90°.",w:["2×30 dtk","3×45 dtk","3×60 dtk"]},
+bridge:{n:"Glute bridge",d:"Angkat panggul, remas bokong di atas 2 detik.",w:["2×12","3×15","3×12 satu kaki"]},
+clam:{n:"Clamshell",d:"Berbaring miring, lutut ditekuk, buka lutut atas.",w:["2×12","3×15","3×20 + karet"]},
+leg:{n:"Side-lying leg raise",d:"Angkat kaki atas lurus ke samping. Per sisi.",w:["2×10","3×12","3×15"]},
+bal:{n:"Keseimbangan satu kaki",d:"Berdiri satu kaki, mata terbuka. Per kaki.",w:["2×20 dtk","3×30 dtk","3×45 dtk mata tertutup"]},
+lunge:{n:"Lunges mundur",d:"Langkah mundur, lutut depan stabil di atas pergelangan.",w:["2×8","3×10","3×12 + tas 5 kg"]},
+plank:{n:"Side plank",d:"Tumpu siku, tubuh lurus. Per sisi.",w:["2×15 dtk","3×20 dtk","3×30 dtk"]},
+stair:{n:"Jalan naik-turun tangga",d:"Naik normal, turun pelan dengan langkah pendek.",w:["10 menit","15 menit","20 menit + tas 5 kg"]},
+walk:{n:"Jalan tanjakan",d:"Tempo santai, nafas teratur.",w:["30 menit","45 menit","—"]},
+sim:{n:"Simulasi pendakian",d:"Bukit atau tangga panjang dengan tas sesuai beban latihanmu dan trekking pole. Turun langkah pendek.",w:["—","—","60–90 menit"]},
+str:{n:"Peregangan",d:"Paha depan, hamstring, betis. Tiap gerakan 30 detik, 2 kali.",w:["10 menit","10 menit","10 menit"]}
+};
+const P={
+A:{t:"Kekuatan kaki",k:["squat","step","calf","wall"]},
+B:{t:"Pinggul & keseimbangan",k:["bridge","clam","leg","bal","plank"]},
+C:{t:"Beban & tanjakan",k:["lunge","step","stair","str"]},
+S:{t:"Tanjakan akhir pekan",k:["walk","str"]},
+S3:{t:"Simulasi pendakian",k:["sim","str"]},
+R:{t:"Peregangan ringan",k:["str"]},
+X:{t:"Istirahat total",k:[]}
+};
+let NW=3,WK=[],PH=[0,1,2],wizS=null,editing=false,wst=0;const ph=w=>PH[w];
+function mkph(g){const st=g.lv===1?1:0,en=(g.kn===1&&g.nw<4)?1:2;return Array.from({length:g.nw},(_,w)=>g.nw<2?en:Math.round(st+(en-st)*w/(g.nw-1)))}
+function build0(){const g=S.prog||{nw:3,lv:0,kn:0,dpw:4};NW=g.nw;PH=mkph(g);WK=[];const dp=Math.min(g.dpw,g.kn===1?4:5);for(let w=0;w<NW;w++){const l=PH[w]===2;WK.push(dp===3?["A","X","B","X",l?"S3":"C","X","X"]:dp===5?["A","R","B","C","X",l?"S3":"S","R"]:["A","R","B","X","C",l?"S3":"S","X"])}}
+const LV=["Fondasi: pelajari gerakan, beban tubuh saja.","Kekuatan: volume naik, mulai lebih menantang.","Siap puncak: pakai tas dan simulasi jalur."];
+const DN=["Sen","Sel","Rab","Kam","Jum","Sab","Min"];
+const ST=[60,14,60,25,60,47,61,64,60,80,59,64,58,80,64,44,64,44];
+const WA=[62,10,60,22,58,46,68,62,72,80,52,64,46,80,50,44,66,36],WB=[62,10,60,22,58,46,52,64,46,80,68,62,72,80,66,36,50,44];
+const Z={squat:[ST,[60,30,56,40,42,62,66,64,62,80,64,64,60,80,76,40,76,40]],
+wall:[[38,14,38,25,38,47,39,64,38,80,38,64,37,80,42,44,42,44],[38,29,38,40,38,62,60,62,60,80,58,62,58,80,52,58,52,58]],
+step:[[48,8,48,17,48,36,50,52,48,68,52,52,52,68,52,30,52,30],[50,14,50,23,48,42,56,56,48,68,62,58,68,80,54,36,54,36]],
+calf:[ST,[60,6,60,17,60,39,61,56,60,72,59,56,58,72,64,36,64,36]],
+bridge:[[16,74,25,76,50,76,70,56,74,78,68,57,72,78,45,77,45,77],[16,72,25,74,50,54,72,54,76,78,70,55,74,78,45,76,45,76]],
+clam:[[20,68,28,72,56,72,76,70,58,76,76,66,58,74,34,66,34,66],[20,68,28,72,56,72,76,70,58,76,74,48,58,72,34,66,34,66]],
+leg:[[15,68,24,70,56,72,82,72,108,72,82,70,108,70,34,64,34,64],[15,68,24,70,56,72,82,72,108,72,80,52,104,34,34,64,34,64]],
+bal:[[60,14,60,25,60,47,60,64,60,80,60,64,60,80,74,30,46,30],[60,14,60,25,60,47,60,64,60,80,72,54,68,70,74,30,46,30]],
+lunge:[ST,[58,26,57,38,56,58,70,62,68,80,40,74,28,78,62,48,62,48]],
+plank:[[14,50,22,58,62,68,83,73,104,78,83,73,104,78,22,78,60,60],[14,50,22,58,62,58,83,68,104,78,83,68,104,78,22,78,60,56]],
+walk:[WA,WB],str:[ST,[60,14,60,25,60,47,61,64,60,80,58,66,42,56,64,44,42,56]]};
+Z.stair=Z.sim=Z.walk;
+const PR={step:'<rect x="26" y="68" width="38" height="12" rx="2" fill="var(--bd)"/>',wall:'<rect x="24" y="4" width="6" height="76" fill="var(--bd)"/>'};
+function fig(k){return '<svg class="fig" viewBox="0 0 120 88" data-k="'+k+'" role="img" aria-label="Animasi gerakan '+E[k].n+'"><line x1="4" y1="80" x2="116" y2="80" stroke="var(--bd)" stroke-width="2"/>'+(PR[k]||'')+'<path class="l2"/><path class="l1"/><path class="bd"/><path class="ar"/><circle r="7"/><text x="6" y="12" font-size="8" fill="var(--mu)"></text></svg>'}
+let raf;
+function anim(){cancelAnimationFrame(raf);const fs=[...document.querySelectorAll(".fig")];if(!fs.length)return;const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const draw=(f,t)=>{const[a,b]=Z[f.dataset.k],p=a.map((v,i)=>v+(b[i]-v)*t),q=(s,d)=>f.querySelector(s).setAttribute("d",d);
+const c=f.querySelector("circle");c.setAttribute("cx",p[0]);c.setAttribute("cy",p[1]);
+q(".bd",`M${p[2]} ${p[3]}L${p[4]} ${p[5]}`);q(".ar",`M${p[2]} ${p[3]}L${p[14]} ${p[15]}M${p[2]} ${p[3]}L${p[16]} ${p[17]}`);f.querySelector("text").textContent=t>.5?"2 · Gerakan":"1 · Posisi awal";
+q(".l1",`M${p[4]} ${p[5]}L${p[6]} ${p[7]}L${p[8]} ${p[9]}`);q(".l2",`M${p[4]} ${p[5]}L${p[10]} ${p[11]}L${p[12]} ${p[13]}`)};
+const loop=ms=>{const t=rm?1:(1-Math.cos(ms/1000*2.1))/2;fs.forEach(f=>draw(f,t));if(!rm)raf=requestAnimationFrame(loop)};loop(0);if(!rm)raf=requestAnimationFrame(loop)}
+function parse(s){let m=s.match(/^(\d+)×(\d+)( dtk)?/);if(m)return{sets:+m[1],n:+m[2],t:!!m[3]};m=s.match(/^(\d+)(?:–\d+)? menit/);if(m)return{sets:1,n:m[1]*60,t:true};return null}
+function guide(keys,id){
+const st=[];keys.forEach(k=>{const d=parse(dz(k));if(!d)return;const ns=id==="quick"?Math.min(2,d.sets):d.sets;for(let s=1;s<=ns;s++){if(s===1)st.push({r:1,sec:5,k,l:"Bersiap"});if(U[k]){st.push({k,s,N:ns,n:d.n,t:d.t,sd:"kanan"});st.push({r:1,sec:3,k,l:"Ganti sisi"});st.push({k,s,N:ns,n:d.n,t:d.t,sd:"kiri"})}else st.push({k,s,N:ns,n:d.n,t:d.t});if(s<ns)st.push({r:1,sec:45,k,l:"Istirahat"})}});
+if(!st.length)return;
+let i=0,c=0,q=0,paused=false,ac;const t0=Date.now();try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}
+const o=document.createElement("div");o.className="gd";document.body.appendChild(o);
+let wl=null;const lock=async()=>{try{wl=await navigator.wakeLock.request("screen")}catch(e){}},rel=()=>{try{wl&&wl.release();wl=null}catch(e){}};lock();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&o.isConnected)lock()});
+const beep=f=>{try{const b=ac.createOscillator();b.frequency.value=f;b.connect(ac.destination);b.start();b.stop(ac.currentTime+.12);navigator.vibrate&&navigator.vibrate(60)}catch(e){}};
+const say=(t,num)=>{const m=S.vm||"full";if(S.voice===false||m==="beep"||(m==="count"&&!num)||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="id-ID";u.rate=S.vr||1;speechSynthesis.speak(u)}catch(e){}};
+const T=n=>n>=60?Math.round(n/60)+" menit":n+" detik";
+const paint=()=>{const s=st[i];$("bn").textContent=(s.t||s.r)&&c>=60?Math.floor(c/60)+":"+String(c%60).padStart(2,"0"):c;$("cu").textContent=s.r?"detik":s.t?"detik tersisa":(q<3?"gerak pelan · sisa kali":"kembali ke awal")};
+const setup=()=>{const s=st[i];c=s.r?s.sec:s.n;q=0;
+o.innerHTML='<div class="sub">Langkah '+(i+1)+' dari '+st.length+'</div><h2>'+(s.r?s.l+": ":"")+E[s.k].n+(s.sd?" (sisi "+s.sd+")":"")+'</h2><div class="sub">'+(s.r?"Tarik napas dan atur posisi":"Set "+s.s+" dari "+s.N+" · "+(s.t?"tahan atau lanjutkan "+T(s.n):"ulangi "+s.n+" kali"))+'</div><div class="big" id="bn"></div><div class="cue" id="cu"></div>'+fig(s.k)+(!s.r&&MK[s.k]?'<div class="note">Kesalahan umum: '+MK[s.k]+'</div>':'')+'<div class="row"><button id="gp">Jeda</button><button id="gs">Lewati</button><button id="gv">'+(S.voice!==false?"Suara: nyala":"Suara: mati")+'</button><button id="gx">Tutup</button></div>';
+anim();paint();say((s.r?s.l+", ":"")+E[s.k].n+(s.sd?", sisi "+s.sd:"")+(s.r?"":", "+(s.t?"tahan "+T(s.n):"ulangi "+s.n+" kali")));
+$("gp").onclick=()=>{paused=!paused;$("gp").textContent=paused?"Lanjut":"Jeda"};$("gs").onclick=nxt;$("gv").onclick=()=>{S.voice=S.voice===false;save();$("gv").textContent=S.voice!==false?"Suara: nyala":"Suara: mati"};$("gx").onclick=close};
+const close=()=>{clearInterval(tick);rel();o.remove();anim()};
+const fin=()=>{clearInterval(tick);rel();if(typeof id==="number"){keys.forEach(k=>S.ck[id+k]=true);S.done[id]=true}if(id==="quick")S.q=(S.q||0)+1;logd(Math.max(1,Math.round((Date.now()-t0)/60000)));save();beep(988);o.innerHTML='<h2>Latihan selesai</h2><p class="sub">Sesi selesai. Jangan lupa peregangan.</p>'+(typeof id==="number"?'<p class="sub">Bagaimana rasanya?</p>'+["Mudah","Pas","Berat"].map((t,v)=>'<button class="opt" data-v="'+v+'">'+t+'</button>').join("")+'<p class="note" id="fm"></p>':'')+'<div class="row"><button class="main" id="gx">Tutup</button></div>';$("gx").onclick=()=>{o.remove();render();home()};document.querySelectorAll(".gd .opt").forEach(b=>b.onclick=()=>{document.querySelectorAll(".gd .opt").forEach(x=>x.setAttribute("aria-pressed",x===b));$("fm").textContent=fbk(id,+b.dataset.v)})};
+const nxt=()=>{i++;if(i>=st.length)return fin();beep(880);setup()};
+const tk=()=>{if(paused)return;const s=st[i];if(s.r||s.t){c--;if(c<=3&&c>0){beep(660);say(String(c),1)}}else{q=(q+1)%4;if(q===0){c--;beep(520);if(c>0)say(String(c),1)}}if(c<=0)return nxt();paint()};
+const tick=setInterval(tk,1000);setup()}
+let S={done:{},ck:{}},wk=0,day=0;
+const $=id=>document.getElementById(id);
+try{const r=localStorage.getItem("lutut21");if(r)S=JSON.parse(r)}catch(e){}
+if(!S.prog&&Object.keys(S.done).length)S.prog={nw:S.nw||3,lv:0,kn:0,dpw:4};build();
+function save(){try{localStorage.setItem("lutut21",JSON.stringify(S))}catch(e){}}
+function idx(){return wk*7+day}
+function prof(){
+ const n0=Object.keys(S.done).filter(k=>S.done[k]).length;$("cnt").textContent=n0;$("dn").textContent=NW*7;$("pct").textContent=Math.round(n0/(NW*7)*100)+"%";$("barf").style.width=(n0/(NW*7)*100)+"%";return;
+ const H=[70,66,64,60,57,58,52,50,46,44,41,42,36,33,30,28,24,26,18,14,10];
+ const pts=H.map((h,i)=>[i*14.5+8,h]);
+ const d="M"+pts.map(p=>p.join(" ")).join(" L");
+ $("bg").setAttribute("d",d);$("fg").setAttribute("d",d);
+ const n=Object.keys(S.done).filter(k=>S.done[k]).length;
+ const last=Math.max(0,n-1);
+ const q=pts[Math.min(20,last)];
+ $("clip").setAttribute("width",n?q[0]:0);
+ const dot=$("dot");dot.setAttribute("cx",n?q[0]:pts[0][0]);dot.setAttribute("cy",n?q[1]:pts[0][1]);
+ $("cnt").textContent=n;$("pct").textContent=Math.round(n/(NW*7)*100)+"%";
+}
+function render(){
+if(!S.prog){$("tabs").innerHTML="";$("days").innerHTML="";$("lvl").textContent="";$("hsub").textContent="Buat program latihan lutut sesuai target waktumu.";$("card").innerHTML='<h2>Belum ada program</h2><p class="note">Buat programmu dulu supaya latihan tersusun sesuai target waktumu.</p><button class="go" id="gp0">Buat program</button>';$("gp0").onclick=()=>{editing=true;wst=0;wizS=Object.assign({nw:3,lv:0,kn:0,dpw:4},S.prog||{});show("info")};prof();return}
+ $("tabs").innerHTML="";
+ WK.map((_,i)=>"Minggu "+(i+1)).forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-pressed",i===wk);b.onclick=()=>{wk=i;render()};$("tabs").appendChild(b)});
+ $("lvl").textContent="Minggu "+(wk+1)+" · "+LV[ph(wk)];$("hsub").textContent="Latihan lutut "+NW*7+" hari untuk pendaki.";
+ $("days").innerHTML="";
+ WK[wk].forEach((c,i)=>{const b=document.createElement("button");const id=wk*7+i;
+  b.innerHTML=DN[i]+"<small>"+(c==="X"?"rehat":"H"+(id+1))+"</small>";
+  if(S.done[id])b.className="done";
+  b.setAttribute("aria-pressed",i===day);b.onclick=()=>{day=i;render()};$("days").appendChild(b)});
+ const c=WK[wk][day],p=P[c],id=idx();
+ let h='<h2>'+p.t+'</h2><div class="tag">Hari ke-'+(id+1)+' · '+DN[day]+'</div>'+(p.k.length?'<button class="go" id="go">Mulai panduan</button>':'');
+ if(!p.k.length)h+='<p>Hari ini tubuh memulihkan diri. Tidur cukup dan banyak minum air.</p>';
+  const seen={};p.k.forEach(k=>{const kk=(S.alt&&S.alt[id+k])||k;if(seen[kk])return;seen[kk]=1;const e=E[kk];h+='<details class="ex2"><summary><b>'+e.n+'</b><span class="dose">'+dz(kk)+'</span></summary>'+fig(kk)+'<p>'+e.d+'</p>'+(MK[kk]?'<p>Kesalahan umum: '+MK[kk]+'</p>':'')+(ALT[k]?'<button class="alt" data-k="'+k+'">'+(kk===k?"Tidak bisa? Ganti gerakan":"Kembali ke gerakan semula")+'</button>':'')+'</details>'});
+ if(p.k.length)h+='<div class="note">Ketuk gerakan untuk melihat animasi. Istirahat 45–60 detik antar set.'+(ph(wk)===2&&c!=="X"?' Pakai sepatu dan tas yang sama dengan saat mendaki.':'')+'</div>';
+ h+='<div class="row"><button id="fin">'+(S.done[id]?"Batalkan selesai":"Tandai hari ini selesai")+'</button>'+(c!=="X"&&!S.done[id]?'<button id="tp">Tunda</button>':'')+'</div><p class="note" id="pm"></p>';
+ $("card").innerHTML=h;anim();if($("go"))$("go").onclick=()=>guide(keysFor(id,c),id);if($("tp"))$("tp").onclick=()=>{const m=postpone(id);if(m)$("pm").textContent=m};$("card").querySelectorAll(".alt").forEach(b=>b.onclick=()=>{S.alt=S.alt||{};const k=b.dataset.k;if(S.alt[id+k])delete S.alt[id+k];else S.alt[id+k]=ALT[k];save();render()});
+ $("card").querySelectorAll("input").forEach(i=>i.onchange=()=>{S.ck[i.dataset.k]=i.checked;save()});
+ $("fin").onclick=()=>{S.done[id]=!S.done[id];if(S.done[id])logd(Math.max(10,p.k.length*5));save();if(S.done[id]&&idx()<NW*7-1){const n=id+1;wk=Math.floor(n/7);day=n%7}render()};
+ prof();
+}
+const TIPS=["Turun dengan langkah pendek dan lutut sedikit menekuk.","Trekking pole membantu mengurangi beban lutut saat turun.","Tas lebih ringan berarti lutut lebih aman.","Pemanasan 5 sampai 10 menit mengurangi risiko nyeri.","Tidur dan minum cukup membantu otot pulih.","Turun zig-zag di jalur curam agar lutut tidak menghantam."];
+function nextDay(){for(let i=0;i<NW*7;i++)if(!S.done[i]&&WK[Math.floor(i/7)][i%7]!=="X")return i;return -1}
+function show(v){document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+v);document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));scrollTo(0,0);if(v==="home")home();if(v==="info"){prog();target();hist();tes()}}
+function home(){
+if(!S.prog){$("hc").innerHTML='<div class="tag">Belum ada program</div><h2>Buat programmu</h2><p class="sub">Tentukan target waktu dan kondisimu, latihan disusun otomatis.</p><button class="go" id="hn">Buat program</button>';$("hn").onclick=()=>{editing=true;wst=0;wizS=Object.assign({nw:3,lv:0,kn:0,dpw:4},S.prog||{});show("info")};ach();return}
+const n=Object.keys(S.done).filter(k=>S.done[k]).length,i=nextDay();let h;
+if(i<0)h='<h2>Program selesai</h2><p class="sub">Semua hari program sudah kamu lewati. Jaga lutut dengan latihan 2 kali seminggu.</p><button class="go" id="hm">Mulai sesi perawatan</button>';
+else{const w=Math.floor(i/7),d=i%7,p=P[WK[w][d]];h='<div class="tag">Latihan berikutnya</div><h2>'+p.t+'</h2><p class="sub">Hari ke-'+(i+1)+' · '+DN[d]+' · Minggu '+(w+1)+' · '+p.k.length+' gerakan</p><button class="go" id="hg">Mulai latihan</button><div class="row"><button id="hq">Sesi kilat 10 menit</button><button id="hp2">Tunda</button></div><p class="note" id="hpm"></p>'}
+$("hc").innerHTML=h;ach();
+const wn=i<0?NW:Math.floor(i/7)+1;
+if(i<0)$("hm").onclick=maint;if(i>=0){const to=()=>{wk=Math.floor(i/7);day=i%7;show("train");render()};$("hg").onclick=()=>{to();guide(keysFor(i,WK[wk][day]),i)};$("hq").onclick=()=>{wk=Math.floor(i/7);day=i%7;guide(quickKeys(WK[wk][day]),"quick")};$("hp2").onclick=()=>{const m=postpone(i);if(m)$("hpm").textContent=m}}}
+const MK={squat:"Lutut masuk ke dalam, tumit terangkat, punggung membungkuk. Dorong lutut searah jari kaki dan jaga dada tegak.",step:"Panggul miring atau lutut masuk ke dalam. Turun sangat pelan dan jaga panggul sejajar.",calf:"Naik terlalu cepat dan berayun. Naik pelan dan tahan sebentar di atas.",wall:"Lutut melewati jari kaki dan punggung lepas dari dinding. Atur jarak kaki dan tekan punggung ke dinding.",bridge:"Punggung bawah melengkung berlebihan. Kencangkan perut dan dorong lewat tumit.",clam:"Panggul ikut berputar ke belakang. Jaga panggul tegak, hanya lutut yang membuka.",leg:"Kaki terayun dan badan bergoyang. Angkat pelan dengan ujung kaki lurus ke depan.",bal:"Lutut terkunci dan badan miring. Tekuk lutut sedikit dan tatap satu titik di depan.",lunge:"Lutut depan melewati ujung kaki atau melebar. Langkah cukup panjang, lutut sejajar jari kaki.",plank:"Panggul turun dan bahu naik. Dorong siku ke lantai, badan satu garis lurus.",stair:"Turun menghentak dengan tumit. Turun pelan, langkah pendek, lutut sedikit menekuk.",walk:"Langkah terlalu lebar saat menurun dan menahan napas. Atur napas dan langkah pendek.",sim:"Memaksakan tempo dengan tas berat. Jalan stabil, pakai trekking pole, berhenti bila nyeri.",str:"Memantul dan menahan napas. Tahan tanpa memantul dengan napas biasa."};
+const dz=k=>{let t=E[k].w[ph(wk)].replace(/5 kg/g,(S.bag||5)+" kg");if(S.lt)t=t.replace(/^(\d+)×/,(m,a)=>Math.max(1,a-1)+"×");return t};
+function target(){const d=S.td?Math.ceil((new Date(S.td+"T00:00")-new Date().setHours(0,0,0,0))/864e5):null;let rem=0;for(let i=0;i<NW*7;i++)if(WK[Math.floor(i/7)][i%7]!=="X"&&!S.done[i])rem++;
+let r="Isi nama gunung dan tanggal untuk melihat hitung mundur.";
+if(d!==null){if(d<0)r="Tanggal sudah lewat. Pilih tanggal baru.";else if(d===0)r="Hari ini hari pendakian. Pemanasan dulu dan turun dengan langkah pendek.";else{r=d+" hari lagi menuju "+(S.tn||"pendakian")+". ";r+=rem===0?"Seluruh latihan sudah selesai. Jaga dengan sesi perawatan.":d>=rem*1.75?"Waktu cukup untuk "+rem+" sesi tersisa, ikuti jadwal.":d>=rem?"Waktu pas: "+rem+" sesi tersisa, usahakan tanpa libur tambahan.":"Waktu kurang: "+d+" hari untuk "+rem+" sesi. Prioritaskan latihan inti dan pertimbangkan jalur yang lebih ringan."}}
+$("ht").innerHTML='<h2>Target pendakian</h2><input type="text" id="tn" placeholder="Nama gunung"><input type="date" id="td" aria-label="Tanggal pendakian"><p class="note">'+r+'</p>';
+$("tn").value=S.tn||"";$("td").value=S.td||"";$("tn").onchange=$("td").onchange=()=>{S.tn=$("tn").value;S.td=$("td").value;save();target()}}
+function ach(){const seq=[];for(let i=0;i<NW*7;i++)if(WK[Math.floor(i/7)][i%7]!=="X")seq.push(i);let best=0,cur=0;seq.forEach(i=>{cur=S.done[i]?cur+1:0;best=Math.max(best,cur)});
+const n=seq.filter(i=>S.done[i]).length,ok=w=>seq.filter(i=>Math.floor(i/7)===w).every(i=>S.done[i]);
+const L=[["Langkah pertama",n>=1],...WK.map((_,w)=>["Minggu "+(w+1)+" selesai",ok(w)]),["5 sesi berurutan",best>=5],["Program tuntas",n===seq.length]];
+$("hb").innerHTML='<h2>Pencapaian</h2><p class="note">'+n+' dari '+seq.length+' sesi selesai · terbaik berurutan: '+best+(S.q?' · sesi kilat: '+S.q:'')+'</p>'+L.map(a=>'<span class="bdg'+(a[1]?" on":"")+'">'+(a[1]?"\ud83c\udfc5 ":"\ud83d\udd12 ")+a[0]+'</span>').join("")}
+function bag(){const w=+$("bw").value;if(!w||w<30||w>200){$("bo").textContent="Masukkan berat badan 30 sampai 200 kg.";return}
+const tr=Math.min(8,Math.max(3,Math.round(w*.1)));S.bag=tr;S.bw=w;save();$("bo").textContent="Tas pendakian: ideal "+Math.round(w*.1)+" sampai "+Math.round(w*.15)+" kg, maksimal sekitar "+Math.round(w*.2)+" kg. Beban latihan minggu 3 diatur ke "+tr+" kg.";render()}
+function theme(){const t=S.theme||"auto",r=document.documentElement;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);$("th").textContent="Tema: "+({auto:"ikuti ponsel",light:"terang",dark:"gelap"})[t]}
+function plan(){const m=+$("pa").value,k=+$("pj").value;
+if(!m||!k||m<0||k<0){$("po").textContent="Isi ketinggian dan jarak turunan.";return}
+const t=Math.round((k/4+m/500)*60),g=Math.round(m/(k*1000)*100),h=Math.floor(t/60),f=Math.round(t*.6);
+$("po").textContent="Perkiraan turun "+(h?h+" jam ":"")+(t%60)+" menit (kasar). Kemiringan rata-rata "+g+"%"+(g>=15?", tergolong curam":"")+". Istirahat singkat sekitar "+Math.floor(t/50)+" kali, tiap 50 menit. Lutut paling rawan lelah setelah sekitar "+Math.floor(f/60)+" jam "+(f%60)+" menit: pelankan langkah, pakai trekking pole, dan kencangkan sabuk tas.";
+$("pl").value=Math.round(t/6)/10;hydro()}
+function hydro(){const h=+$("pl").value;if(!h||h<=0){$("pw").textContent="Isi lama di jalur untuk melihat kebutuhan minum dan makan.";return}
+$("pw").textContent="Air: sekitar "+(h*.3).toFixed(1)+" sampai "+(h*.5).toFixed(1)+" liter, lebih banyak bila panas. Minum sedikit tapi sering, tiap 15 sampai 20 menit. Camilan: tiap 45 sampai 60 menit sekitar 100 sampai 200 kcal (pisang, kurma, roti, kacang), kira-kira "+Math.max(1,Math.round(h/.75))+" kali. Tambahkan garam atau elektrolit bila berkeringat banyak. Ini pedoman umum, sesuaikan dengan tubuhmu."}
+$("pa").oninput=$("pj").oninput=plan;$("pl").oninput=hydro;
+const bd=()=>["MO","TU","WE","TH","FR","SA","SU"].filter((_,i)=>["A","B","C","S","S3"].includes(WK[0][i]));
+const WS=[["nw","Berapa lama target latihanmu?",[[2,"2 minggu · padat"],[3,"3 minggu · standar"],[4,"4 minggu · bertahap"],[6,"6 minggu · pelan dan aman"]]],["lv","Bagaimana kondisi awalmu?",[[0,"Baru mulai · jarang olahraga"],[1,"Cukup aktif · rutin bergerak"]]],["kn","Bagaimana kondisi lututmu?",[[0,"Sehat · tanpa keluhan"],[1,"Pernah nyeri · atau pernah cedera"]]],["dpw","Berapa hari latihan per minggu?",[[3,"3 hari · santai"],[4,"4 hari · seimbang"],[5,"5 hari · intens"]]]];
+function wiz(){const st=WS[wst],W=wizS,d=S.td?Math.ceil((new Date(S.td+"T00:00")-new Date().setHours(0,0,0,0))/864e5):null;let hint="";
+if(st[0]==="nw"){if(d!==null&&d>0){const w=Math.floor(d/7);hint="Pendakianmu sekitar "+w+" minggu lagi"+(w<2?", jadi pilih 2 minggu dan jangan memaksakan.":".")}else if(W.nw===2)hint="Program 2 minggu lebih padat."}
+if(st[0]==="kn"&&W.kn)hint="Beban akan naik lebih pelan dan hari latihan maksimal 4 per minggu.";
+if(st[0]==="dpw"&&W.kn)hint="Karena lututmu pernah nyeri, maksimal 4 hari per minggu dipakai.";
+$("hw").innerHTML='<div class="note" style="margin:0">Langkah '+(wst+1)+' dari 4</div><div class="bar" style="margin:6px 0 10px"><i style="width:'+(wst+1)*25+'%"></i></div><h2>'+st[1]+'</h2>'+st[2].map(a=>'<button class="opt" data-v="'+a[0]+'" aria-pressed="'+(W[st[0]]===a[0])+'">'+a[1]+'</button>').join("")+(hint?'<p class="note">'+hint+'</p>':'')+'<div class="row">'+(wst?'<button id="wb">Kembali</button>':(S.prog?'<button id="wc">Batal</button>':''))+'<button class="main" id="wn">'+(wst===3?(S.prog?"Simpan program":"Buat program"):"Lanjut")+'</button></div>';
+document.querySelectorAll("#hw .opt").forEach(b=>b.onclick=()=>{W[st[0]]=+b.dataset.v;wiz()});
+if($("wb"))$("wb").onclick=()=>{wst--;wiz()};if($("wc"))$("wc").onclick=()=>{editing=false;wst=0;prog()};
+$("wn").onclick=()=>{if(wst<3){wst++;wiz();return}const g=S.prog,ch=!g||JSON.stringify(g)!==JSON.stringify(W);if(g&&ch&&Object.keys(S.done).some(k=>S.done[k])&&!confirm("Mengubah program akan mengatur ulang progres latihan. Lanjutkan?"))return;if(ch){S.prog=Object.assign({},W);S.done={};S.ck={};S.sw=[];S.alt={};S.fb=[];S.lt=false}editing=false;wst=0;save();build();wk=0;day=0;calLink();render();home();prog()}}
+function prog(){const g=S.prog;if(!g||editing){if(!wizS)wizS=Object.assign({nw:3,lv:0,kn:0,dpw:4},g||{});wiz()}else{
+$("hw").innerHTML='<h2>Programmu</h2><p class="note" style="margin-top:2px">'+NW+' minggu · '+bd().length+' hari latihan per minggu · '+(g.lv?"cukup aktif":"baru mulai")+(g.kn?" · lutut dijaga":"")+'</p>'+(S.lt?'<p class="note">Takaran sedang diringankan satu set karena sesi terasa berat.</p><div class="row"><button id="lt0">Kembalikan takaran</button></div>':'')+'<div class="row"><button id="we">Ubah program</button></div>';$("we").onclick=()=>{editing=true;wst=0;wizS=Object.assign({},g);prog()};if($("lt0"))$("lt0").onclick=()=>{S.lt=false;save();render();prog()}}}
+function fsz(){document.body.style.zoom=S.fs||1;[1,1.15,1.3].forEach((z,i)=>$("f"+i).setAttribute("aria-pressed",(S.fs||1)===z))}
+$("bc").onclick=()=>{const t=JSON.stringify(S);$("bk").value=t;try{navigator.clipboard.writeText(t).then(()=>{$("bm").textContent="Data disalin. Simpan di catatan atau kirim ke dirimu sendiri."},()=>{$("bm").textContent="Salin teks di kotak di atas secara manual."})}catch(e){$("bm").textContent="Salin teks di kotak di atas secara manual."}};
+$("br").onclick=()=>{try{const o=JSON.parse($("bk").value);if(!o||typeof o!=="object"||!o.done)throw 0;if(!confirm("Data saat ini akan diganti data cadangan. Lanjutkan?"))return;S=o;S.ck=S.ck||{};save();build();wk=0;day=0;calLink();render();gear();theme();fsz();vset();home();prog();$("bm").textContent="Data berhasil dipulihkan."}catch(e){$("bm").textContent="Data tidak valid. Tempel data cadangan lengkap."}};
+function build(){build0();(S.sw||[]).forEach(a=>{const f=WK.flat();[f[a[0]],f[a[1]]]=[f[a[1]],f[a[0]]];WK=Array.from({length:NW},(_,w)=>f.slice(w*7,w*7+7))})}
+const ALT={squat:"wall",wall:"squat",step:"squat",calf:"bal",bal:"calf",bridge:"clam",clam:"bridge",leg:"clam",lunge:"squat",plank:"leg",stair:"lunge",walk:"stair",sim:"stair"};
+function keysFor(id,c){return[...new Set(P[c].k.map(k=>(S.alt&&S.alt[id+k])||k))]}
+function quickKeys(c){const b=P[c].k.filter(k=>!["str","walk","sim","stair"].includes(k)).slice(0,3);return b.length?b:["squat","step","bridge"]}
+function postpone(id){const f=WK.flat();let j=-1;for(let x=id+1;x<f.length;x++)if(f[x]==="X"){j=x;break}
+if(j<0)return"Tidak ada hari istirahat tersisa untuk menggeser jadwal.";S.sw=S.sw||[];S.sw.push([id,j]);save();build();render();home();return""}
+function fbk(id,v){S.fb=(S.fb||[]).filter(x=>x[0]!==id);S.fb.push([id,v]);const l=S.fb.slice(-2).map(x=>x[1]);let m="Terima kasih, tercatat.";
+if(l.length===2&&l[0]===2&&l[1]===2&&!S.lt){S.lt=true;m="Dua sesi terasa berat. Takaran sesi berikutnya diringankan satu set."}
+else if(l.length===2&&l[0]===0&&l[1]===0&&S.lt){S.lt=false;m="Sudah terasa mudah. Takaran kembali normal."}
+else if(v===2)m="Terasa berat. Bila sesi berikutnya berat lagi, takaran akan diringankan.";
+save();return m}
+const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function logd(mn){const k=dkey(new Date());S.hl=S.hl||{};S.hl[k]=(S.hl[k]||0)+mn;save()}
+let hm=0,swT=null;
+function hist(){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+hm);const y=d.getFullYear(),m=d.getMonth(),first=(d.getDay()+6)%7,dn=new Date(y,m+1,0).getDate(),hl=S.hl||{};let tot=0,cnt=0,cells="";
+["Sen","Sel","Rab","Kam","Jum","Sab","Min"].forEach(x=>cells+="<b>"+x+"</b>");for(let i=0;i<first;i++)cells+="<i></i>";
+for(let n=1;n<=dn;n++){const v=hl[dkey(new Date(y,m,n))];if(v){tot+=v;cnt++}cells+='<i class="'+(v?"on":"")+'">'+n+"</i>"}
+const t=new Date(),mon=new Date(t);mon.setDate(t.getDate()-((t.getDay()+6)%7));let wm=0;for(let i=0;i<7;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);wm+=hl[dkey(x)]||0}
+$("hh").innerHTML='<div class="row" style="margin:6px 0;align-items:center"><button id="hp">‹</button><b style="flex:3;text-align:center">'+["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"][m]+" "+y+'</b><button id="hn2">›</button></div><div class="cal">'+cells+'</div><p class="note">Bulan ini: '+cnt+' hari, '+tot+' menit. Minggu ini: '+wm+' menit.</p>';
+$("hp").onclick=()=>{hm--;hist()};$("hn2").onclick=()=>{hm++;hist()}}
+function tes(){clearInterval(swT);swT=null;S.tk=S.tk||{a:["","",""],b:["","",""]};const T=["Step-down per kaki (kali dalam 30 detik)","Wall sit (detik)","Keseimbangan satu kaki (detik)"];
+$("tk").innerHTML='<p>Lakukan sebelum mulai program (Awal) dan setelah selesai (Akhir). Hentikan bila nyeri. Stopwatch untuk wall sit dan keseimbangan:</p><div class="row" style="align-items:center"><b id="sw" style="flex:1;font-size:22px">0 dtk</b><button id="sg">Mulai</button></div>'+T.map((t,i)=>'<h3>'+t+'</h3><div class="row"><input type="number" id="ta'+i+'" inputmode="numeric" placeholder="Awal"><input type="number" id="tb'+i+'" inputmode="numeric" placeholder="Akhir"></div>').join("")+'<p class="note" id="tr"></p>';
+const res=()=>{const n=["step-down","wall sit","keseimbangan"],u=["kali","detik","detik"],m=[];for(let i=0;i<3;i++){const a=S.tk.a[i],b=S.tk.b[i];if(a!==""&&b!==""){const d=b-a;m.push(n[i]+" "+(d>=0?"+":"")+d+" "+u[i])}}$("tr").textContent=m.length?"Perubahan: "+m.join(", ")+".":"Isi Awal sekarang dan Akhir setelah program selesai."};
+[0,1,2].forEach(i=>["a","b"].forEach(q=>{const el=$("t"+q+i);el.value=S.tk[q][i];el.oninput=()=>{S.tk[q][i]=el.value;save();res()}}));res();
+$("sg").onclick=()=>{if(swT){clearInterval(swT);swT=null;$("sg").textContent="Mulai"}else{const t0=Date.now();$("sw").textContent="0 dtk";swT=setInterval(()=>{$("sw").textContent=Math.floor((Date.now()-t0)/1000)+" dtk"},200);$("sg").textContent="Berhenti"}}}
+function vset(){["v0","v1","v2"].forEach((id,i)=>{const m=["full","count","beep"][i];$(id).setAttribute("aria-pressed",(S.vm||"full")===m);$(id).onclick=()=>{S.vm=m;save();vset()}});[0,1,2].forEach(i=>{const r=[.85,1,1.2][i];$("r"+i).setAttribute("aria-pressed",(S.vr||1)===r);$("r"+i).onclick=()=>{S.vr=r;save();vset()}})}
+const U={step:1,bal:1,leg:1,plank:1,lunge:1,clam:1};
+const GEAR=["Trekking pole","Sepatu gunung yang sudah biasa dipakai","Kaus kaki tebal","Knee support (opsional)","Tas dengan sabuk pinggang","Air minum dan camilan","Jas hujan","Senter atau headlamp","P3K"];
+function gear(){S.gear=S.gear||{};$("gl").innerHTML=GEAR.map((g,i)=>'<div class="ex"><input type="checkbox" id="g'+i+'" '+(S.gear[i]?"checked":"")+'><label for="g'+i+'"><b>'+g+'</b></label></div>').join("");GEAR.forEach((g,i)=>$("g"+i).onchange=e=>{S.gear[i]=e.target.checked;save()})}
+function calLink(){const t=$("rt").value||"06:00",d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));const p=n=>String(n).padStart(2,"0"),[h,m]=t.split(":").map(Number),e=new Date(2000,0,1,h,m+45),ds=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
+$("cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Latihan lutut pendaki")+"&dates="+ds+"T"+p(h)+p(m)+"00/"+ds+"T"+p(e.getHours())+p(e.getMinutes())+"00&details="+encodeURIComponent("Buka aplikasi Siap Turun Gunung")+"&recur="+encodeURIComponent("RRULE:FREQ=WEEKLY;BYDAY="+bd().join(",")+";COUNT="+(bd().length*NW))}
+function maint(){const w0=wk;wk=NW-1;guide(["squat","step","bridge","clam","bal","str"],"maint");wk=w0}
+gear();calLink();$("rt").oninput=calLink;$("mt").onclick=maint;theme();fsz();vset();[0,1,2].forEach(i=>$("f"+i).onclick=()=>{S.fs=[1,1.15,1.3][i];save();fsz()});$("th").onclick=()=>{S.theme=({auto:"light",light:"dark",dark:"auto"})[S.theme||"auto"];save();theme()};$("bw").oninput=bag;if(S.bw){$("bw").value=S.bw;bag()}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+$("reset").onclick=()=>{if(confirm("Hapus semua progres?")){S={done:{},ck:{},prog:S.prog};save();wk=0;day=0;render();gear();theme();fsz();vset()}};
+render();show("home");
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>
